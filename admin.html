@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FASHION Admin</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="index.html">FASHION ADMIN</a><a class="btn" href="index.html">Store</a></header>
+<section><h1>Admin Dashboard</h1><p class="muted">This is the front-end admin starter. Secure Supabase authentication/database should be connected before production use.</p>
+<div class="cats"><button>📦<b id="products">10 Products</b></button><button>🧾<b id="ordersCount">0 Orders</b></button><button>💰<b id="revenue">₹0</b></button></div>
+<h2>Recent Orders</h2><div id="orderList"></div></section>
+<script>const o=JSON.parse(localStorage.getItem("fashion_orders")||"[]");document.getElementById("ordersCount").textContent=o.length+" Orders";document.getElementById("revenue").textContent="₹"+o.reduce((a,x)=>a+x.total,0);document.getElementById("orderList").innerHTML=o.length?o.slice().reverse().map(x=>`<div class="card" style="padding:18px;margin:10px 0"><b>${x.id}</b><p>${x.customer} • ${x.phone}</p><p>${x.address}</p><b>₹${x.total}</b> — ${x.payment}</div>`).join(""):"<p>No orders yet.</p>";</script></body></html>

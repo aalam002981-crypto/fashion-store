@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FASHION — Clothing Store</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="index.html">FASHION</a><nav><a href="#home">Home</a><a href="#products">Shop</a><a href="#categories">Categories</a><button onclick="openCart()">🛒 <span id="cartCount">0</span></button></nav></header>
+<section id="home" class="hero"><div><small>YOUR STYLE • YOUR FASHION</small><h1>Wear your<br><span>style.</span></h1><p>Shop T-Shirts, Jeans, Lower, Shirts, Hoodies and more.</p><a class="btn" href="#products">Shop Now</a></div><div class="hero-box">FASHION<br><small>NEW COLLECTION</small></div></section>
+<section id="categories"><h2>Categories</h2><div class="cats">
+<button onclick="setCategory('T-Shirts')">👕<b>T-Shirts</b></button><button onclick="setCategory('Jeans')">👖<b>Jeans</b></button><button onclick="setCategory('Lower')">🩳<b>Lower</b></button><button onclick="setCategory('Shirts')">👔<b>Shirts</b></button><button onclick="setCategory('Hoodies')">🧥<b>Hoodies</b></button><button onclick="setCategory('Jackets')">🧥<b>Jackets</b></button>
+</div></section>
+<section id="products"><div class="section-head"><h2>Products</h2><input id="search" placeholder="Search..." oninput="renderProducts()"></div><div id="grid" class="grid"></div></section>
+<div id="cartModal" class="modal"><div class="panel"><button class="close" onclick="closeCart()">×</button><h2>Your Cart</h2><div id="cartItems"></div><h3>Total: ₹<span id="cartTotal">0</span></h3><button class="btn wide" onclick="checkout()">Continue to Checkout</button></div></div>
+<div id="checkoutModal" class="modal"><div class="panel"><button class="close" onclick="closeCheckout()">×</button><h2>Checkout</h2><form onsubmit="placeOrder(event)">
+<input id="customerName" required placeholder="Full name"><input id="customerPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+<textarea id="customerAddress" required placeholder="Complete delivery address"></textarea>
+<select id="payment"><option value="COD">Cash on Delivery</option><option value="ONLINE">Online Payment — connect Razorpay</option></select>
+<button class="btn wide">Place Order</button></form><p class="note">Online payment requires your own verified payment-gateway account before going live.</p></div></div>
+<footer>© 2026 FASHION • Your Clothing Store</footer><script src="app.js"></script></body></html>
